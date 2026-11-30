@@ -1,3 +1,9 @@
+## [1.8.2](https://github.com/madrigal-eschat/WearTrack/compare/v1.8.1...v1.8.2) (2026-11-30)
+
+### Bug Fixes
+
+* bump node to 26 in release pipeline ([ff238a2](https://github.com/madrigal-eschat/WearTrack/commit/ff238a244c75b58eacd477266d6157ef01dd4066))
+
 ## [1.8.1](https://github.com/madrigal-eschat/WearTrack/compare/v1.8.0...v1.8.1) (2026-11-28)
 
 
