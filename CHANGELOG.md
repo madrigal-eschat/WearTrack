@@ -1,3 +1,9 @@
+## [1.8.3](https://github.com/madrigal-eschat/WearTrack/compare/v1.8.2...v1.8.3) (2026-12-03)
+
+### Bug Fixes
+
+* **backend:** use web-push v4 named exports ([cc8121f](https://github.com/madrigal-eschat/WearTrack/commit/cc8121f4ee720447cfc879e4b486d12094e53d0e))
+
 ## [1.8.2](https://github.com/madrigal-eschat/WearTrack/compare/v1.8.1...v1.8.2) (2026-11-30)
 
 ### Bug Fixes
