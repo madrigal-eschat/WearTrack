@@ -69,9 +69,14 @@ jobs:
           docker run -d --name weartrack-e2e --platform linux/amd64 \
             -p 3000:3000 -e E2E_TEST=1 weartrack:ci
           for i in $(seq 1 30); do
-            curl -sf http://localhost:3000/api/health && break
+            if curl -sf http://localhost:3000/api/health; then
+              exit 0
+            fi
             sleep 1
           done
+          echo "Container failed health check; logs:" >&2
+          docker logs weartrack-e2e >&2
+          exit 1
       - uses: actions/setup-node@v7
         with:
           node-version: 24
