@@ -15,7 +15,7 @@
     "better-sqlite3": "^13.2.0",
     "cors": "^2.8.5",
     "hono": "^4.13.22",
-    "mqtt": "^5.16.1",
+    "mqtt": "^5.17.0",
     "web-push": "^4.0.0"
   },
   "devDependencies": {
