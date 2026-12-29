@@ -23,7 +23,7 @@ router.get('/', (c) => {
 
 // POST /api/reminder-schedules
 router.post('/', async (c) => {
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const { category_id, remind_each_seconds, text } = body
 
   if (typeof category_id !== 'number') {
@@ -55,7 +55,7 @@ router.patch('/:id', async (c) => {
     throw new NotFoundError(`Reminder schedule ${id} not found`)
   }
 
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const updates: { remind_each_seconds?: number; text?: string } = {}
   if ('remind_each_seconds' in body) {
     if (

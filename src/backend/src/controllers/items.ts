@@ -115,7 +115,7 @@ router.get('/:id', (c) => {
 
 // POST /api/items
 router.post('/', async (c) => {
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const { name, category_id, color, difficulty_multiplier } = body
 
   if (!name || typeof name !== 'string') {
@@ -154,7 +154,7 @@ router.patch('/:id', async (c) => {
     throw new NotFoundError(`Item ${id} not found`)
   }
 
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const updates = buildUpdates(body)
 
   if (Object.keys(updates).length === 0) {
