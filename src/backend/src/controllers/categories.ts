@@ -49,7 +49,7 @@ router.get('/:id', (c) => {
 
 // POST /api/categories
 router.post('/', async (c) => {
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const category = new CreateCategoryCommand(body).run()
   return c.json(category, 201)
 })
@@ -62,7 +62,7 @@ router.patch('/:id', async (c) => {
     throw new NotFoundError(`Category ${id} not found`)
   }
 
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const category = new UpdateCategoryCommand(existing, body).run()
   return c.json(category)
 })

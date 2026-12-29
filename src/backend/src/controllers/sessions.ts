@@ -74,7 +74,7 @@ router.get('/:id', (c) => {
 
 // POST /api/sessions/start — begin a new session for an item
 router.post('/start', async (c) => {
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const session = new StartSessionCommand(body).run()
   return c.json(session, 201)
 })

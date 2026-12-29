@@ -33,7 +33,7 @@ router.get('/:id', (c) => {
 // just-ended session); if omitted we use the latest session's
 // calculated_wear.
 router.post('/', async (c) => {
-  const body = await c.req.json()
+  const body = await c.req.json<Record<string, unknown>>()
   const { item_id, wear_seconds } = body
 
   if (typeof item_id !== 'number') {
